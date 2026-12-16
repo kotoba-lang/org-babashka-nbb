@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for kotoba-lang/org-babashka-nbb
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology kotoba.lang.kotobanbbengine.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :confirmed)
+  (:as-of "2026-12-16")
+  (:authority "kotoba-lang/org-babashka-nbb")
+  (:iri-base "https://itonami.cloud/ns/kotoba-nbb-engine#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :kotoba-nbb-engine/ScriptArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :kotoba-nbb-engine/entityId)
+    (:required [:kotoba-nbb-engine/entityId :kotoba-nbb-engine/filePath :kotoba-nbb-engine/sourceExtension :kotoba-nbb-engine/namespace :kotoba-nbb-engine/isExample :kotoba-nbb-engine/lineCount :kotoba-nbb-engine/lastModified])
+    (:invariant "A CljkSourceUnit must have a non-empty namespace declaration and must not contain JVM-only forms such as defmethod or defmulti.")
+    (:meaning "Represents a single .cljk source file that the NBB SCI backend can load and evaluate, enforcing that the file declares a valid Clojure names"))
+
+  (class :kotoba-nbb-engine/RuntimeTarget
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :kotoba-nbb-engine/entityId)
+    (:required [:kotoba-nbb-engine/entityId :kotoba-nbb-engine/targetName :kotoba-nbb-engine/runtimeVersion :kotoba-nbb-engine/supportsFfi :kotoba-nbb-engine/supportsBundling :kotoba-nbb-engine/docPath])
+    (:invariant "A TargetBinding is valid only if every DependencyCoord referenced by the script is resolvable on the target runtime.")
+    (:meaning "Encapsulates the relationship between a script artifact and a runtime target, ensuring that the script's dependencies are compatible with th"))
+
+  (class :kotoba-nbb-engine/BuildPipeline
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :kotoba-nbb-engine/entityId)
+    (:required [:kotoba-nbb-engine/entityId :kotoba-nbb-engine/pipelineName :kotoba-nbb-engine/outputFormat :kotoba-nbb-engine/sourceMapEnabled :kotoba-nbb-engine/buildDurationMs :kotoba-nbb-engine/lastRun])
+    (:invariant "A PatchProvenance must reference exactly one upstream tag and must be re-appliable against any newer upstream tag without conflict.")
+    (:meaning "Tracks the lineage of a kotoba-specific modification on top of an upstream babashka/nbb tag, ensuring reproducibility and traceability."))
+
+  (class :kotoba-nbb-engine/UpstreamPatch
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :kotoba-nbb-engine/entityId)
+    (:required [:kotoba-nbb-engine/entityId :kotoba-nbb-engine/patchId :kotoba-nbb-engine/upstreamTag :kotoba-nbb-engine/upstreamCommit :kotoba-nbb-engine/lineCount :kotoba-nbb-engine/appliedDate :kotoba-nbb-engine/isActive])
+    (:invariant "No cycle may exist in the BuildGraphEdge graph; all edges must form a DAG rooted at the BuildPipeline.")
+    (:meaning "Models a directed edge in the build dependency graph from a BuildPipeline to a DependencyCoord, capturing resolution order and bundling cons"))
+
+  (class :kotoba-nbb-engine/DependencyCoord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :kotoba-nbb-engine/entityId)
+    (:required [:kotoba-nbb-engine/entityId :kotoba-nbb-engine/groupId :kotoba-nbb-engine/artifactId :kotoba-nbb-engine/version :kotoba-nbb-engine/sourceType :kotoba-nbb-engine/isBundled])
+    (:invariant "For each RuntimeTarget marked as officially supported, there must exist at least one DocSection linked via docCoversTarget with hasCodeExamp")
+    (:meaning "Asserts that every officially supported RuntimeTarget has at least one associated DocSection with runnable code examples."))
+
+  (class :kotoba-nbb-engine/DocSection
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :kotoba-nbb-engine/entityId)
+    (:required [:kotoba-nbb-engine/entityId :kotoba-nbb-engine/docPath :kotoba-nbb-engine/title :kotoba-nbb-engine/wordCount :kotoba-nbb-engine/hasCodeExamples :kotoba-nbb-engine/lastUpdated])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A documentation file or section under doc/ that describes usage, examples, or integration guides for a runtime target or feature."))
+
+  (relation :kotoba-nbb-engine/scriptRunsOnTarget
+    (:from :kotoba-nbb-engine/ScriptArtifact)
+    (:to :kotoba-nbb-engine/RuntimeTarget)
+    (:foreign-key :kotoba-nbb-engine/entityId))
+
+  (relation :kotoba-nbb-engine/scriptBuiltByPipeline
+    (:from :kotoba-nbb-engine/ScriptArtifact)
+    (:to :kotoba-nbb-engine/BuildPipeline)
+    (:foreign-key :kotoba-nbb-engine/entityId))
+
+  (relation :kotoba-nbb-engine/pipelineResolvesDep
+    (:from :kotoba-nbb-engine/BuildPipeline)
+    (:to :kotoba-nbb-engine/DependencyCoord)
+    (:foreign-key :kotoba-nbb-engine/entityId))
+
+  (relation :kotoba-nbb-engine/patchModifiesEngine
+    (:from :kotoba-nbb-engine/UpstreamPatch)
+    (:to :kotoba-nbb-engine/BuildPipeline)
+    (:foreign-key :kotoba-nbb-engine/entityId))
+
+  (relation :kotoba-nbb-engine/docCoversTarget
+    (:from :kotoba-nbb-engine/DocSection)
+    (:to :kotoba-nbb-engine/RuntimeTarget)
+    (:foreign-key :kotoba-nbb-engine/entityId))
+
+  (cross-relation :kotoba-nbb-engine/kotobaNbbEngineToRepositoryAnchor
+    (:from :kotoba-nbb-engine/ScriptArtifact)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kotoba-nbb-engine/repositoryAnchorId))
+
+  (cross-relation :kotoba-nbb-engine/kotobaNbbEngineToCanonicalParent
+    (:from :kotoba-nbb-engine/ScriptArtifact)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kotoba-nbb-engine/canonicalTargetId))
+
+  (action :kotoba-nbb-engine/register-script-artifact
+    (:target :kotoba-nbb-engine/ScriptArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new .cljk or .cljs source file as a tracked script artifact with namespace and metadata."))
+
+  (action :kotoba-nbb-engine/promote-runtime-target
+    (:target :kotoba-nbb-engine/RuntimeTarget)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a runtime target as officially supported and link it to its documentation and build pipeline."))
+
+  (action :kotoba-nbb-engine/apply-upstream-patch
+    (:target :kotoba-nbb-engine/UpstreamPatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new patch applied on top of an upstream babashka/nbb tag, including commit SHA and line count."))
+
+  (action :kotoba-nbb-engine/resolve-dependency
+    (:target :kotoba-nbb-engine/DependencyCoord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Resolve and pin a Maven or npm dependency coordinate used by the build pipeline or runtime."))
+
+  (action :kotoba-nbb-engine/publish-doc-section
+    (:target :kotoba-nbb-engine/DocSection)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publish or update a documentation section and associate it with the relevant runtime targets."))
+
+)

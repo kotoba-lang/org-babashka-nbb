@@ -1,0 +1,198 @@
+; Markdown Documentation OaC Manifest for kotoba-lang/org-babashka-nbb
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology kotoba.lang.kotobanbbengine.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "kotoba-lang/org-babashka-nbb")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 31)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "CHANGELOG.md")
+    (:md/role :doc)
+    (:md/bytes 17893)
+    (:md/sha256 "4f068068f55772ed3d20b6008141227ff3ca7680382b02e7b2dc40d87148ec85"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6234)
+    (:md/sha256 "40650358e5552d60e01686e9c87decc7a72eb41403ad89b8d9df08d6636a2a58"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "doc/UPSTREAM-README.md")
+    (:md/role :doc)
+    (:md/bytes 22597)
+    (:md/sha256 "f3484b804300a192a56a196afc45fd62439a8e3b70a0def2530e13ea5d2f858c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "doc/api.md")
+    (:md/role :doc)
+    (:md/bytes 2893)
+    (:md/sha256 "4ad431d1c7378e42e94b4176cdc8a2d9d7dcaa0e7f0b0591c3c8dec3ffb0b863"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "doc/aws_lambda.md")
+    (:md/role :doc)
+    (:md/bytes 2624)
+    (:md/sha256 "f30a45d599dae43ea4f9d4c959bb8af2dc294c6c219945375f21dd8e335eaf16"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "doc/bun.md")
+    (:md/role :doc)
+    (:md/bytes 842)
+    (:md/sha256 "51be5f0f965d64b35167be9a5db55b219b703c67fe0cd0c7339462adc092ea02"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "doc/bundle/README.md")
+    (:md/role :readme)
+    (:md/bytes 2676)
+    (:md/sha256 "53c1ef5a5f6cd8645c121ff64a9c3463b9e46bf9884c586de2f9e49854af7a98"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "doc/caxa/README.md")
+    (:md/role :readme)
+    (:md/bytes 1226)
+    (:md/sha256 "cfddc476881cca90c4ce34658ba309ea17dc533b95a26573e4844a755c2d83d1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "doc/dev.md")
+    (:md/role :doc)
+    (:md/bytes 3688)
+    (:md/sha256 "5b88c2a4e57cad39341072672fadc5273f11c8f28af17c2fcff506ceed180f55"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "doc/electron/README.md")
+    (:md/role :readme)
+    (:md/bytes 1004)
+    (:md/sha256 "8db2e92d557d69ff66d972cb502570cafe78bb5ad8cdf22d81af26e27a19703c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-11
+    (:md/path "doc/fly_io/README.md")
+    (:md/role :readme)
+    (:md/bytes 933)
+    (:md/sha256 "25235d0ce794bfc89a1c65cc715a89dc68eed9a951374febdda372dbd39fc7ad"))
+
+  (instance :gov/DocumentationArtifact :md/doc-12
+    (:md/path "doc/gcloud_functions.md")
+    (:md/role :doc)
+    (:md/bytes 986)
+    (:md/sha256 "ad9c5cfca1db4856f262b01bfb5995a56164cbb00f63179daffe28347f303044"))
+
+  (instance :gov/DocumentationArtifact :md/doc-13
+    (:md/path "doc/malli/README.md")
+    (:md/role :readme)
+    (:md/bytes 227)
+    (:md/sha256 "2550c56ba7ef7f7394c8d60ee1ab5cf0d750099ce957f66389467a6adace528f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-14
+    (:md/path "doc/publish/README.md")
+    (:md/role :readme)
+    (:md/bytes 2080)
+    (:md/sha256 "f155e56680ebefa702fb51d59f792bb361eebcdd747a3184a1214cda3a1394d6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-15
+    (:md/path "doc/raycast/README.md")
+    (:md/role :readme)
+    (:md/bytes 1410)
+    (:md/sha256 "bbf77a6b32d37c4b09c6f4a3ced3957d6c96a918eaf7828728375225a39d0a2b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-16
+    (:md/path "doc/testing/README.md")
+    (:md/role :readme)
+    (:md/bytes 350)
+    (:md/sha256 "3a849b747d8001b0d7632beec6c1440b2cb5e5bbb8e3488d0bdc44ed5e7446e5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-17
+    (:md/path "examples/better-sqlite3/README.md")
+    (:md/role :readme)
+    (:md/bytes 542)
+    (:md/sha256 "8c2626190b50d6124c402673ab5b430fd291a2ad2e837db7ccee411e8644ff6c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-18
+    (:md/path "examples/bun/README.md")
+    (:md/role :readme)
+    (:md/bytes 777)
+    (:md/sha256 "e4a44da788d11b2566ade7a26c6652055cd270406730faef42bfc8e83e4786c5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-19
+    (:md/path "examples/chalk/README.md")
+    (:md/role :readme)
+    (:md/bytes 154)
+    (:md/sha256 "0939e30e4d6599f9a87862dba6f26c160fa17d0dabacb2014b444d631acc2be5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-20
+    (:md/path "examples/deno-deploy/README.md")
+    (:md/role :readme)
+    (:md/bytes 808)
+    (:md/sha256 "e20c0f537d0c85cff758f53dec474fbc021edfca9b5aad4e9d562573390cfab2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-21
+    (:md/path "examples/fastify/README.md")
+    (:md/role :readme)
+    (:md/bytes 603)
+    (:md/sha256 "fd10b92bb7a84255e821ef6c8b54d020d670f37bb4fe3a1ee3acd4f2b5d4d023"))
+
+  (instance :gov/DocumentationArtifact :md/doc-22
+    (:md/path "examples/ffi-napi/README.md")
+    (:md/role :readme)
+    (:md/bytes 422)
+    (:md/sha256 "65e4b53c93c02ff4da284bf2d2dd20a4cf0a6286e9ec2859e59e696f74381278"))
+
+  (instance :gov/DocumentationArtifact :md/doc-23
+    (:md/path "examples/metosin-malli/README.md")
+    (:md/role :readme)
+    (:md/bytes 221)
+    (:md/sha256 "405181db7f91ad4c7d2228f864adf8d0f12b8e50b826b32605f6caecee230c06"))
+
+  (instance :gov/DocumentationArtifact :md/doc-24
+    (:md/path "examples/native-fetch/README.md")
+    (:md/role :readme)
+    (:md/bytes 396)
+    (:md/sha256 "23f3b83789bc66c8a29b0d1ad06364e5f97111a348a7a690d679d68369194b43"))
+
+  (instance :gov/DocumentationArtifact :md/doc-25
+    (:md/path "examples/playwright/README.md")
+    (:md/role :readme)
+    (:md/bytes 777)
+    (:md/sha256 "f06d7b0cc0c20660065943a73911d4554d4cbea85793313108b687adcd1681b1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-26
+    (:md/path "examples/puppeteer/README.md")
+    (:md/role :readme)
+    (:md/bytes 586)
+    (:md/sha256 "93431912296af04746a27e44a92c955b6aa0a37b93a4e4154feef9f2ddfb76b2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-27
+    (:md/path "examples/redis/README.md")
+    (:md/role :readme)
+    (:md/bytes 316)
+    (:md/sha256 "64fa8bbaec21eed1cb36156fb4e8263b3f17a4fc1d73081d008b5db5adf08146"))
+
+  (instance :gov/DocumentationArtifact :md/doc-28
+    (:md/path "examples/rqlite/README.md")
+    (:md/role :readme)
+    (:md/bytes 1408)
+    (:md/sha256 "eb3afc30524e694dc61d149d25428d53a09c46a38f894cb0bce3293f49b25cc8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-29
+    (:md/path "examples/showdown/README.md")
+    (:md/role :readme)
+    (:md/bytes 19)
+    (:md/sha256 "0568df8ae21dc98d1537e18db8902aee95ec601bddce0a9eea305cb073e9e187"))
+
+  (instance :gov/DocumentationArtifact :md/doc-30
+    (:md/path "examples/sitefox/README.md")
+    (:md/role :readme)
+    (:md/bytes 419)
+    (:md/sha256 "519bac1964c9697cbaf0a037cb6e1b682384afa3bdf884d676c7e9879e62f49e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-31
+    (:md/path "examples/sqlite/README.md")
+    (:md/role :readme)
+    (:md/bytes 459)
+    (:md/sha256 "567063621accf38661d153d9d6503bc8b53c74c915647839b1d7f69f44446bda"))
+
+)

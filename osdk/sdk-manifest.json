@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.kotoba-lang-org-babashka-nbb-v1",
+  "ontologyApiName": "kotobaLangOrgBabashkaNbb",
+  "ontologySha256": "f8522a9a3e77b0f2ab26ed9d15b9543c3d83164c183f6808d606c2573edfcbbc",
+  "ontologyMetadataSha256": "73647b150519a03f93663b7a242d1b659ebe91e66c27f5e32f4e64297458705e",
+  "sdkTreeSha256": "8b987001517dc287bff94d55214c4472ae3cfa0a85af47b01a0243dc892134af",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d3d3eed9c2d811bc87b84a223b70ca6dd0f007f3a901ebe1a9896ca1a414a567"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "adbef2334f6ccbfa6ef92ff8911374d2c18130af1618779f88c4eceb6e23243e"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "acdbbc85deb3e58edaa8989bd85d8ef860ff14ef559f92e7b8a5121684ddacc5"
+    },
+    {
+      "path": "sdk/ontology/actions/applyUpstreamPatch.ts",
+      "sha256": "956f7b8dbf2eacc22b759f4136321a1192c59ed4db1eea02fcce27c3bc7191c1"
+    },
+    {
+      "path": "sdk/ontology/actions/promoteRuntimeTarget.ts",
+      "sha256": "f492ba5591b2f714b3086200df977bc32051cb6a94e5d8b9bf2e78cb325d1947"
+    },
+    {
+      "path": "sdk/ontology/actions/publishDocSection.ts",
+      "sha256": "8685f0305e204f0d8c8469e4643b1242096e59941e5edef274a5f3da557b7730"
+    },
+    {
+      "path": "sdk/ontology/actions/registerScriptArtifact.ts",
+      "sha256": "6a4541319dad6e9baa721d26104ad4b727f4c679a0709c4b35a18664afb5eed1"
+    },
+    {
+      "path": "sdk/ontology/actions/resolveDependency.ts",
+      "sha256": "060a8ad235679798123d245cdffa5b8532dd7ccafc16cd0e8566eb2c5a10fb2b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "4c55688b4ebf02c0c881274778f4a97a1f595b61db5fbdb29d6c9b0f2bb0a415"
+    },
+    {
+      "path": "sdk/ontology/objects/BuildPipeline.ts",
+      "sha256": "13ef3bc6e6f9fd4c07ee88ccb1a7e8758db2146960727aa157b97513660565bf"
+    },
+    {
+      "path": "sdk/ontology/objects/DependencyCoord.ts",
+      "sha256": "970a48ef9406c4a1b444be115b1726b1d36a427b64e65a0bc60fab2bbc0b0a2f"
+    },
+    {
+      "path": "sdk/ontology/objects/DocSection.ts",
+      "sha256": "c5e84664fe895ef05e05c7d9fd264a8b86fc4ec271c60ade09052e362e6e17cf"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "8bfb5d47d2777496c9e27606a6d7e22dccac5c6534c17402abab0d502c5fccdd"
+    },
+    {
+      "path": "sdk/ontology/objects/RuntimeTarget.ts",
+      "sha256": "009db6c52a075e90ca8a9ed9e24e64c985497b1caaaaf298d3dbcbb6797d3c5d"
+    },
+    {
+      "path": "sdk/ontology/objects/ScriptArtifact.ts",
+      "sha256": "aef6d14d3a5c2fc06d73e71f6d9ce989ff00709c04809998d52de38adef18c93"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "7bc05eab9d0e4c542d3bd1877da096e42eee00e5a512bb9c77144ac6723ff8e4"
+    },
+    {
+      "path": "sdk/ontology/objects/UpstreamPatch.ts",
+      "sha256": "f14fde28d66f0023927147c992603a6d9e34cd084159d9f3fd53b868289f71d5"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
