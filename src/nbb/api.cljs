@@ -34,6 +34,11 @@
       (when-not (= parent path)
         (recur parent)))))
 
+(defn- explicit-classpath?
+  [opts]
+  (let [cp (:classpath opts)]
+    (and (string? cp) (pos? (count (.trim cp))))))
+
 (defn initialize [path opts]
   (js/Promise.resolve
    (when-not @initialized?
@@ -68,7 +73,8 @@
                      (cp/add-classpath p)))
                  ;; default classpath
                  (cp/add-classpath (process/cwd)))
-               (esm/dynamic-import "./nbb_deps.js"))
+               (when-not (explicit-classpath? opts)
+                 (esm/dynamic-import "./nbb_deps.js")))
            ;; default classpath
            (cp/add-classpath (process/cwd))))
         (.then (fn [_]
